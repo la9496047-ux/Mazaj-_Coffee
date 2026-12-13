@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كافيه مزاج | Mazaj Specialty Coffee Roasters</title>
+  <meta name="description" content="تجربة قهوة مختصة فاخرة — منيو تفاعلي، نظام طلبات، وحجز طاولات. تم التطوير بواسطة مونتك (Montech)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#140E0A',
+            mocha: '#1F1610',
+            roast: '#2A1E17',
+            caramel: '#D4A373',
+            gold: '#E9C46A',
+            cream: '#FAF6F0',
+            latte: '#C8B6A6'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #140E0A;
+      color: #FAF6F0;
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass {
+      background: rgba(31, 22, 16, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 163, 115, 0.16);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4A373 0%, #E9C46A 50%, #C58B53 100%);
+    }
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #E9C46A 0%, #D4A373 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 163, 115, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140E0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3B2A20;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4A373;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel selection:text-espresso">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-caramel/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl gold-gradient flex items-center justify-center text-espresso font-black text-xl shadow-lg shadow-caramel/20 group-hover:scale-105 transition">
+          ☕
+        </div>
+        <div>
+          <span class="block text-xl font-extrabold tracking-tight text-cream" data-i18n="brandName">كافيه مزاج</span>
+          <span class="block text-[11px] uppercase tracking-widest text-caramel font-serif">Mazaj Roasters</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-latte">
+        <a href="#menu" class="hover:text-caramel transition" data-i18n="navMenu">المنيو</a>
+        <a href="#brew-finder" class="hover:text-caramel transition" data-i18n="navFinder">مكتشف قهوتك</a>
+        <a href="#experience" class="hover:text-caramel transition" data-i18n="navStory">قصتنا</a>
+        <a href="#reserve" class="hover:text-caramel transition" data-i18n="navReserve">حجز طاولة</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- LinkedIn Post Helper -->
+        <button onclick="openLinkedInModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0A66C2]/15 border border-[#0A66C2]/40 text-[#58A6FF] hover:bg-[#0A66C2]/25 text-xs font-bold transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span data-i18n="linkedinBtn">بوست لينكدان</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <button onclick="toggleLanguage()" id="langToggle" class="px-3 py-2 rounded-xl bg-roast border border-caramel/25 text-xs font-bold text-caramel hover:bg-caramel hover:text-espresso transition">
+          EN
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl gold-gradient text-espresso font-extrabold text-sm shadow-lg shadow-caramel/20 hover:opacity-95 transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline" data-i18n="cartBtn">الطلبات</span>
+          <span id="cartCount" class="px-2 py-0.5 text-xs rounded-full bg-espresso text-gold font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-caramel/15 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-10 w-80 h-80 bg-gold/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mocha border border-caramel/30 text-caramel text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span data-i18n="heroBadge">محمصة قهوة مختصة • حبوب محمصة طازجة يومياً</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-cream">
+            <span data-i18n="heroTitle1">كل فنجان يحكي</span>
+            <span class="block text-gold-gradient mt-1" data-i18n="heroTitle2">قصة مزاج لا تُنسى</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-latte max-w-2xl leading-relaxed" data-i18n="heroDesc">
+            ننتقي أجود محاصيل البن المختص من مرتفعات إثيوبيا وكولومبيا، ونحمصها بعناية فائقة لنمنحك تجربة قهوة استثنائية مع مخبوزات فرنسية طازجة وأجواء هادئة تناسب عملك ولقاءاتك.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#menu" class="px-7 py-4 rounded-2xl gold-gradient text-espresso font-extrabold text-base shadow-xl shadow-caramel/20 hover:scale-[1.02] transition" data-i18n="heroCtaMenu">
+              استكشف المنيو واطلب الآن
+            </a>
+            <a href="#brew-finder" class="px-7 py-4 rounded-2xl bg-mocha border border-caramel/30 text-cream font-bold text-base hover:border-caramel transition" data-i18n="heroCtaFinder">
+              ✨ اكتشف مشروبك المثالي
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-caramel/15 max-w-lg">
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-gold">+18</p>
+              <p class="text-xs text-latte mt-1" data-i18n="stat1">محصول قهوة مختصة</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-gold">4.9★</p>
+              <p class="text-xs text-latte mt-1" data-i18n="stat2">تقييم الزوار</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-gold">15m</p>
+              <p class="text-xs text-latte mt-1" data-i18n="stat3">تجهيز الطلب السريع</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-caramel/25 shadow-2xl bg-mocha">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Specialty Latte Art" class="w-full h-[430px] object-cover hover:scale-105 transition duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent"></div>
+            <div class="absolute bottom-5 inset-x-5 glass rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-gold font-bold" data-i18n="featuredTag">الأكثر طلباً اليوم 🔥</span>
+                <h3 class="text-lg font-extrabold text-cream" data-i18n="featuredName">سبانيش لاتيه بالكراميل المملح</h3>
+                <p class="text-xs text-latte" data-i18n="featuredSub">إسبريسو مزدوج • حليب مخملي • صوص كراميل</p>
+              </div>
+              <button onclick="addToCart(1)" class="px-4 py-2.5 rounded-xl gold-gradient text-espresso font-extrabold text-sm shrink-0 hover:opacity-90 transition">
+                + 85 EGP
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-20 bg-mocha/40 border-y border-caramel/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-caramel text-xs font-bold uppercase tracking-widest" data-i18n="menuSub">قائمة المشروبات والمخبوزات</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-cream mt-2" data-i18n="menuTitle">منيو كافيه مزاج</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="categoryFilters">
+          <button onclick="filterMenu('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold gold-gradient text-espresso transition" data-i18n="catAll">الكل</button>
+          <button onclick="filterMenu('hot')" data-cat="hot" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-roast text-latte border border-caramel/20 hover:border-caramel transition" data-i18n="catHot">قهوة ساخنة</button>
+          <button onclick="filterMenu('iced')" data-cat="iced" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-roast text-latte border border-caramel/20 hover:border-caramel transition" data-i18n="catIced">مشروبات باردة</button>
+          <button onclick="filterMenu('v60')" data-cat="v60" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-roast text-latte border border-caramel/20 hover:border-caramel transition" data-i18n="catV60">قهوة مقطرة V60</button>
+          <button onclick="filterMenu('bakery')" data-cat="bakery" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-roast text-latte border border-caramel/20 hover:border-caramel transition" data-i18n="catBakery">مخبوزات وحلويات</button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Brew Finder -->
+  <section id="brew-finder" class="py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-8 sm:p-10 border border-caramel/25 shadow-2xl">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="px-3 py-1 rounded-full bg-caramel/15 text-caramel text-xs font-bold" data-i18n="finderBadge">تجربة تفاعلية ذكية</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-cream mt-3" data-i18n="finderTitle">محتار تطلب إيه؟ اكتشف قهوتك المثالية</h2>
+          <p class="text-sm text-latte mt-2" data-i18n="finderDesc">اختر حالتك المزاجية ودرجة الحرارة المفضلة وسنرشح لك المشروب الأنسب فوراً.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-bold text-caramel mb-2" data-i18n="finderStep1">1. درجة الحرارة المفضلة</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="selectPref('temp', 'hot', this)" class="pref-temp active-pref py-3 px-4 rounded-xl border border-caramel bg-caramel/20 text-cream font-bold text-sm transition" data-i18n="prefHot">🔥 ساخن ودافئ</button>
+              <button type="button" onclick="selectPref('temp', 'iced', this)" class="pref-temp py-3 px-4 rounded-xl border border-caramel/20 bg-roast text-latte font-bold text-sm transition" data-i18n="prefIced">🧊 مثلج ومنعش</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-caramel mb-2" data-i18n="finderStep2">2. طابع النكهة</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="selectPref('taste', 'sweet', this)" class="pref-taste active-pref py-3 px-4 rounded-xl border border-caramel bg-caramel/20 text-cream font-bold text-sm transition" data-i18n="prefSweet">🍯 كريمي وحلو</button>
+              <button type="button" onclick="selectPref('taste', 'strong', this)" class="pref-taste py-3 px-4 rounded-xl border border-caramel/20 bg-roast text-latte font-bold text-sm transition" data-i18n="prefStrong">⚡ قوي ومركز</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendation Box -->
+        <div id="finderResult" class="mt-8 p-6 rounded-2xl bg-espresso/90 border border-caramel/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-gold font-bold" data-i18n="recLabel">الترشيح المثالي لمزاجك:</span>
+            <h3 id="recTitle" class="text-xl font-black text-cream mt-1">سبانيش لاتيه بالكراميل المملح</h3>
+            <p id="recDesc" class="text-xs text-latte mt-1">توازن مثالي بين قوة الإسبريسو وحلاوة الحليب المكثف والكراميل.</p>
+          </div>
+          <button id="recAddBtn" onclick="addToCart(1)" class="px-6 py-3 rounded-xl gold-gradient text-espresso font-extrabold text-sm shrink-0 hover:opacity-95 transition" data-i18n="recAdd">
+            أضف للطلب الآن
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story & Atmosphere -->
+  <section id="experience" class="py-20 bg-mocha/30 border-t border-caramel/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Cafe Interior" class="rounded-2xl h-64 w-full object-cover border border-caramel/20" />
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Coffee Pour" class="rounded-2xl h-64 w-full object-cover mt-8 border border-caramel/20" />
+      </div>
+
+      <div class="space-y-5">
+        <span class="text-caramel text-xs font-bold uppercase tracking-widest" data-i18n="storySub">لماذا كافيه مزاج؟</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-cream" data-i18n="storyTitle">مساحة هادئة للعمل، وقهوة تُحضّر بشغف</h2>
+        <p class="text-latte leading-relaxed text-sm sm:text-base" data-i18n="storyDesc">
+          في كافيه مزاج نهتم بأدق تفاصيل التحميص والاستخلاص؛ بداية من درجة حرارة المياه وحتى رسمة اللاتيه آرت. نوفر إنترنت فائق السرعة ومقاعد مريحة للعمل والدراسة مع موسيقى هادئة.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-roast/70 border border-caramel/15">
+            <h4 class="font-bold text-gold text-sm" data-i18n="feat1Title">⚡ Wi-Fi فائق السرعة</h4>
+            <p class="text-xs text-latte mt-1" data-i18n="feat1Desc">مناطق مخصصة للعمل والاجتماعات مع مقابس كهرباء عند كل طاولة.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-roast/70 border border-caramel/15">
+            <h4 class="font-bold text-gold text-sm" data-i18n="feat2Title">🌱 تحميص أسبوعي طازج</h4>
+            <p class="text-xs text-latte mt-1" data-i18n="feat2Desc">حبوب بن مختصة 100% أرابيكا مع إمكانية شراء البن المطحون للمنزل.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation Section -->
+  <section id="reserve" class="py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-8 sm:p-12 border border-caramel/25">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-caramel text-xs font-bold uppercase tracking-widest" data-i18n="resSub">احجز مكانك مسبقاً</span>
+            <h2 class="text-3xl font-black text-cream" data-i18n="resTitle">حجز طاولة في مزاج</h2>
+            <p class="text-sm text-latte leading-relaxed" data-i18n="resDesc">
+              سواء كنت تخطط لجلسة عمل هادئة أو لقاء مع الأصدقاء، احجز طاولتك في ثوانٍ وسنكون في انتظارك.
+            </p>
+            <div class="text-xs text-latte space-y-2 pt-2">
+              <p>📍 <span data-i18n="resLoc">شارع الجمهورية • يومياً من 8:00 ص حتى 1:00 ص</span></p>
+              <p>📞 <span>+20 100 000 0000</span></p>
+            </div>
+          </div>
+
+          <form onsubmit="submitReservation(event)" class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-latte mb-1.5" data-i18n="formName">الاسم بالكامل</label>
+              <input type="text" required placeholder="محمد علاء" class="w-full px-4 py-3 rounded-xl bg-espresso border border-caramel/25 text-cream text-sm focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs text-latte mb-1.5" data-i18n="formPhone">رقم الهاتف / واتساب</label>
+              <input type="tel" required placeholder="010xxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-espresso border border-caramel/25 text-cream text-sm focus:outline-none focus:border-caramel" />
+            </div>
+            <div>
+              <label class="block text-xs text-latte mb-1.5" data-i18n="formGuests">عدد الأفراد</label>
+              <select class="w-full px-4 py-3 rounded-xl bg-espresso border border-caramel/25 text-cream text-sm focus:outline-none focus:border-caramel">
+                <option>2 أشخاص</option>
+                <option>4 أشخاص</option>
+                <option>طاولة عمل فردية</option>
+                <option>مجموعة (6+)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-latte mb-1.5" data-i18n="formTime">الموعد المفضل</label>
+              <input type="datetime-local" required class="w-full px-4 py-3 rounded-xl bg-espresso border border-caramel/25 text-cream text-sm focus:outline-none focus:border-caramel" />
+            </div>
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-espresso font-extrabold text-sm shadow-lg shadow-caramel/20 hover:opacity-95 transition" data-i18n="formSubmit">
+                تأكيد حجز الطاولة
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-caramel/15 py-10 bg-espresso">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-latte">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">☕</span>
+        <span class="font-bold text-cream" data-i18n="footerBrand">كافيه مزاج للقهوة المختصة</span>
+        <span>© 2026</span>
+      </div>
+      <div>
+        <span data-i18n="devBy">تصميم وتطوير بواسطة</span>
+        <span class="text-caramel font-extrabold">مونتك | Montech Software Solutions</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute top-0 bottom-0 ltr:right-0 rtl:left-0 w-full max-w-md bg-mocha border-x border-caramel/25 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-caramel/20">
+          <h3 class="text-lg font-black text-cream" data-i18n="cartTitle">سلة طلباتك ☕</h3>
+          <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-roast text-latte hover:text-cream font-bold">✕</button>
+        </div>
+
+        <!-- Order Type -->
+        <div class="grid grid-cols-2 gap-2 my-4">
+          <button onclick="setOrderMode('pickup', this)" class="order-mode py-2 rounded-xl text-xs font-bold border border-caramel bg-caramel/20 text-cream" data-i18n="modePickup">استلام من الفرع</button>
+          <button onclick="setOrderMode('table', this)" class="order-mode py-2 rounded-xl text-xs font-bold border border-caramel/20 bg-roast text-latte" data-i18n="modeTable">تقديم على الطاولة</button>
+        </div>
+
+        <div id="cartItems" class="space-y-3 max-h-[52vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-4 border-t border-caramel/20 space-y-3">
+        <div class="flex justify-between text-xs text-latte">
+          <span data-i18n="subtotal">المجموع الفرعي</span>
+          <span id="cartSubtotal">0 EGP</span>
+        </div>
+        <div class="flex justify-between text-xs text-latte">
+          <span data-i18n="vat">الضريبة (14%)</span>
+          <span id="cartVat">0 EGP</span>
+        </div>
+        <div class="flex justify-between text-base font-black text-gold pt-2 border-t border-caramel/15">
+          <span data-i18n="total">الإجمالي</span>
+          <span id="cartTotal">0 EGP</span>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl gold-gradient text-espresso font-extrabold text-sm hover:opacity-95 transition" data-i18n="checkoutBtn">
+          إرسال الطلب للمطبخ الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LinkedIn Post Modal -->
+  <div id="linkedinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeLinkedInModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg glass rounded-3xl p-6 sm:p-8 border border-caramel/30 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-cream">🚀 بوست LinkedIn جاهز للنشر</h3>
+        <button onclick="closeLinkedInModal()" class="w-8 h-8 rounded-lg bg-roast text-latte">✕</button>
+      </div>
+      <p class="text-xs text-latte">انسخ هذا المنشور وشاركه مع رابط موقعك على GitHub Pages لاستعراض مهاراتك في تصميم وتطوير مواقع الكافيهات والمطاعم:</p>
+      <textarea id="linkedinPostText" rows="8" readonly class="w-full p-4 rounded-2xl bg-espresso border border-caramel/25 text-cream text-xs leading-relaxed focus:outline-none">سعيد بمشاركة أحدث أعمالي في تطوير مواقع الكافيهات والمطاعم المتكاملة ضمن حلول "مونتك | Montech" ☕💻
+
+صممت وطوّرت منصة (كافيه مزاج - Mazaj Specialty Coffee) بواجهة مستخدم عصرية وتجربة تفاعلية متكاملة تشمل:
+✅ منيو إلكتروني تفاعلي مع تصفية فورية للأقسام
+✅ سلة طلبات ذكية (Cart Drawer) تحسب الإجمالي والضريبة تلقائياً
+✅ أداة "مكتشف قهوتك المثالية" لترشيح المشروب المناسب لذوق العميل
+✅ نظام حجز طاولات سريع ومتجاوب مع جميع الشاشات
+✅ دعم كامل للغتين العربية والإنجليزية (RTL / LTR)
+
+التقنيات المستخدمة: HTML5, Tailwind CSS, Vanilla JavaScript (ES6+)
+
+لو عندك كافيه أو مطعم وعايز موقع إلكتروني احترافي يزود مبيعاتك ويسهّل طلبات عملائك، تواصل معايا! 🚀
+
+#WebDevelopment #Frontend #UIUX #JavaScript #TailwindCSS #Montech #قهوة_مختصة #برمجة_مواقع</textarea>
+      <div class="flex justify-end gap-3">
+        <button onclick="copyLinkedInPost()" class="px-5 py-2.5 rounded-xl gold-gradient text-espresso font-extrabold text-xs">
+          📋 نسخ النص
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-2xl bg-espresso border border-gold text-cream text-xs font-bold shadow-2xl"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        cat: 'hot',
+        price: 85,
+        img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'سبانيش لاتيه كراميل', desc: 'إسبريسو مزدوج مع حليب مكثف وصوص الكراميل المملح' },
+        en: { name: 'Salted Caramel Spanish Latte', desc: 'Double espresso with velvety condensed milk & salted caramel' }
+      },
+      {
+        id: 2,
+        cat: 'hot',
+        price: 70,
+        img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'فلات وايت كلاسيك', desc: 'استخلاص إسبريسو غني مع طبقة مايكروفوم حريرية' },
+        en: { name: 'Classic Flat White', desc: 'Rich double ristretto topped with silky microfoam' }
+      },
+      {
+        id: 3,
+        cat: 'iced',
+        price: 90,
+        img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'آيس شيكن وايت موكا', desc: 'إسبريسو مخفوق بالثلج مع الشوكولاتة البيضاء الفاخرة' },
+        en: { name: 'Iced Shaken White Mocha', desc: 'Chilled shaken espresso blended with creamy white chocolate' }
+      },
+      {
+        id: 4,
+        cat: 'iced',
+        price: 95,
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'كولد برو برتقال وفانيليا', desc: 'تخمير بارد لمدة 18 ساعة مع لمسة قشر البرتقال المنعشة' },
+        en: { name: 'Orange Vanilla Cold Brew', desc: '18-hour slow steeped cold brew infused with citrus & vanilla' }
+      },
+      {
+        id: 5,
+        cat: 'v60',
+        price: 105,
+        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'إثيوبيا يرغاتشيف V60', desc: 'قهوة مقطرة بإيحاءات الياسمين والخوخ وحمضية متوازنة' },
+        en: { name: 'Ethiopia Yirgacheffe V60', desc: 'Hand-poured filter coffee with jasmine & peach tasting notes' }
+      },
+      {
+        id: 6,
+        cat: 'v60',
+        price: 110,
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'كولومبيا سوبريمو كيميكس', desc: 'قوام غني بإيحاءات الكاكاو والبندق المحمص' },
+        en: { name: 'Colombia Supremo Chemex', desc: 'Full-bodied pour-over with cocoa and toasted hazelnut notes' }
+      },
+      {
+        id: 7,
+        cat: 'bakery',
+        price: 75,
+        img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'كرواسون زبدة فرنسي', desc: 'مخبوز طازج يومياً بطبقات هشة مقرمشة وزبدة طبيعية' },
+        en: { name: 'French Butter Croissant', desc: 'Freshly baked flaky pastry layered with pure French butter' }
+      },
+      {
+        id: 8,
+        cat: 'bakery',
+        price: 115,
+        img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80',
+        ar: { name: 'تشيز كيك سان سيباستيان', desc: 'تشيز كيك كريمي محروق الوجه يقدم مع صوص الشوكولاتة البلجيكية' },
+        en: { name: 'San Sebastian Cheesecake', desc: 'Creamy Basque burnt cheesecake drizzled with Belgian chocolate' }
+      }
+    ];
+
+    const i18n = {
+      ar: {
+        brandName: 'كافيه مزاج',
+        navMenu: 'المنيو',
+        navFinder: 'مكتشف قهوتك',
+        navStory: 'قصتنا',
+        navReserve: 'حجز طاولة',
+        linkedinBtn: 'بوست لينكدان',
+        cartBtn: 'الطلبات',
+        heroBadge: 'محمصة قهوة مختصة • حبوب محمصة طازجة يومياً',
+        heroTitle1: 'كل فنجان يحكي',
+        heroTitle2: 'قصة مزاج لا تُنسى',
+        heroDesc: 'ننتقي أجود محاصيل البن المختص من مرتفعات إثيوبيا وكولومبيا، ونحمصها بعناية فائقة لنمنحك تجربة قهوة استثنائية مع مخبوزات فرنسية طازجة وأجواء هادئة تناسب عملك ولقاءاتك.',
+        heroCtaMenu: 'استكشف المنيو واطلب الآن',
+        heroCtaFinder: '✨ اكتشف مشروبك المثالي',
+        stat1: 'محصول قهوة مختصة',
+        stat2: 'تقييم الزوار',
+        stat3: 'تجهيز الطلب السريع',
+        featuredTag: 'الأكثر طلباً اليوم 🔥',
+        featuredName: 'سبانيش لاتيه بالكراميل المملح',
+        featuredSub: 'إسبريسو مزدوج • حليب مخملي • صوص كراميل',
+        menuSub: 'قائمة المشروبات والمخبوزات',
+        menuTitle: 'منيو كافيه مزاج',
+        catAll: 'الكل',
+        catHot: 'قهوة ساخنة',
+        catIced: 'مشروبات باردة',
+        catV60: 'قهوة مقطرة V60',
+        catBakery: 'مخبوزات وحلويات',
+        finderBadge: 'تجربة تفاعلية ذكية',
+        finderTitle: 'محتار تطلب إيه؟ اكتشف قهوتك المثالية',
+        finderDesc: 'اختر حالتك المزاجية ودرجة الحرارة المفضلة وسنرشح لك المشروب الأنسب فوراً.',
+        finderStep1: '1. درجة الحرارة المفضلة',
+        prefHot: '🔥 ساخن ودافئ',
+        prefIced: '🧊 مثلج ومنعش',
+        finderStep2: '2. طابع النكهة',
+        prefSweet: '🍯 كريمي وحلو',
+        prefStrong: '⚡ قوي ومركز',
+        recLabel: 'الترشيح المثالي لمزاجك:',
+        recAdd: 'أضف للطلب الآن',
+        storySub: 'لماذا كافيه مزاج؟',
+        storyTitle: 'مساحة هادئة للعمل، وقهوة تُحضّر بشغف',
+        storyDesc: 'في كافيه مزاج نهتم بأدق تفاصيل التحميص والاستخلاص؛ بداية من درجة حرارة المياه وحتى رسمة اللاتيه آرت. نوفر إنترنت فائق السرعة ومقاعد مريحة للعمل والدراسة مع موسيقى هادئة.',
+        feat1Title: '⚡ Wi-Fi فائق السرعة',
+        feat1Desc: 'مناطق مخصصة للعمل والاجتماعات مع مقابس كهرباء عند كل طاولة.',
+        feat2Title: '🌱 تحميص أسبوعي طازج',
+        feat2Desc: 'حبوب بن مختصة 100% أرابيكا مع إمكانية شراء البن المطحون للمنزل.',
+        resSub: 'احجز مكانك مسبقاً',
+        resTitle: 'حجز طاولة في مزاج',
+        resDesc: 'سواء كنت تخطط لجلسة عمل هادئة أو لقاء مع الأصدقاء، احجز طاولتك في ثوانٍ وسنكون في انتظارك.',
+        resLoc: 'شارع الجمهورية • يومياً من 8:00 ص حتى 1:00 ص',
+        formName: 'الاسم بالكامل',
+        formPhone: 'رقم الهاتف / واتساب',
+        formGuests: 'عدد الأفراد',
+        formTime: 'الموعد المفضل',
+        formSubmit: 'تأكيد حجز الطاولة',
+        footerBrand: 'كافيه مزاج للقهوة المختصة',
+        devBy: 'تصميم وتطوير بواسطة',
+        cartTitle: 'سلة طلباتك ☕',
+        modePickup: 'استلام من الفرع',
+        modeTable: 'تقديم على الطاولة',
+        subtotal: 'المجموع الفرعي',
+        vat: 'الضريبة (14%)',
+        total: 'الإجمالي',
+        checkoutBtn: 'إرسال الطلب للمطبخ الآن',
+        addBtn: '+ أضف للسلة',
+        emptyCart: 'سلة الطلبات فارغة حالياً'
+      },
+      en: {
+        brandName: 'Mazaj Cafe',
+        navMenu: 'Menu',
+        navFinder: 'Brew Finder',
+        navStory: 'Our Story',
+        navReserve: 'Book a Table',
+        linkedinBtn: 'LinkedIn Post',
+        cartBtn: 'Order',
+        heroBadge: 'Specialty Coffee Roasters • Freshly Roasted Daily',
+        heroTitle1: 'Every Cup Tells an',
+        heroTitle2: 'Unforgettable Story',
+        heroDesc: 'We source the finest single-origin beans from Ethiopia and Colombia, roasted in small batches and paired with artisanal French pastries in a calm, workspace-friendly ambiance.',
+        heroCtaMenu: 'Explore Menu & Order',
+        heroCtaFinder: '✨ Find Your Ideal Brew',
+        stat1: 'Single-Origin Beans',
+        stat2: 'Guest Rating',
+        stat3: 'Express Preparation',
+        featuredTag: 'Most Ordered Today 🔥',
+        featuredName: 'Salted Caramel Spanish Latte',
+        featuredSub: 'Double Espresso • Velvety Milk • Caramel',
+        menuSub: 'Crafted Beverages & Pastries',
+        menuTitle: 'Mazaj Signature Menu',
+        catAll: 'All',
+        catHot: 'Hot Coffee',
+        catIced: 'Iced Drinks',
+        catV60: 'Pour-Over V60',
+        catBakery: 'Bakery & Desserts',
+        finderBadge: 'Smart Interactive Guide',
+        finderTitle: 'Not Sure What to Order? Find Your Brew',
+        finderDesc: 'Select your temperature and flavor profile to get an instant barista recommendation.',
+        finderStep1: '1. Preferred Temperature',
+        prefHot: '🔥 Warm & Cozy',
+        prefIced: '🧊 Iced & Refreshing',
+        finderStep2: '2. Flavor Profile',
+        prefSweet: '🍯 Creamy & Sweet',
+        prefStrong: '⚡ Bold & Strong',
+        recLabel: 'Barista Recommendation:',
+        recAdd: 'Add to Order',
+        storySub: 'Why Mazaj Cafe?',
+        storyTitle: 'A Calm Workspace & Craft Coffee',
+        storyDesc: 'At Mazaj, we obsess over every extraction variable—from water chemistry to microfoam texture—while offering high-speed fiber Wi-Fi and power outlets at every table.',
+        feat1Title: '⚡ High-Speed Fiber Wi-Fi',
+        feat1Desc: 'Dedicated quiet work zones with power outlets at every seat.',
+        feat2Title: '🌱 Weekly Micro-Roasting',
+        feat2Desc: '100% Specialty Arabica beans available whole or ground for home.',
+        resSub: 'Reserve Ahead',
+        resTitle: 'Book a Table at Mazaj',
+        resDesc: 'Whether planning a focused work session or catching up with friends, reserve your spot in seconds.',
+        resLoc: 'El-Gomhouria St. • Daily 8:00 AM – 1:00 AM',
+        formName: 'Full Name',
+        formPhone: 'Phone / WhatsApp',
+        formGuests: 'Guests',
+        formTime: 'Preferred Time',
+        formSubmit: 'Confirm Reservation',
+        footerBrand: 'Mazaj Specialty Coffee',
+        devBy: 'Designed & Built by',
+        cartTitle: 'Your Order ☕',
+        modePickup: 'Branch Pickup',
+        modeTable: 'Table Service',
+        subtotal: 'Subtotal',
+        vat: 'VAT (14%)',
+        total: 'Total',
+        checkoutBtn: 'Send Order to Barista',
+        addBtn: '+ Add to Cart',
+        emptyCart: 'Your cart is currently empty'
+      }
+    };
+
+    let currentLang = 'ar';
+    let currentCategory = 'all';
+    let cart = [];
+    let finderPrefs = { temp: 'hot', taste: 'sweet' };
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = currentCategory === 'all' ? products : products.filter(p => p.cat === currentCategory);
+      grid.innerHTML = filtered.map(item => `
+        <div class="card-hover rounded-3xl overflow-hidden bg-mocha border border-caramel/20 flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="${item.img}" alt="${item[currentLang].name}" class="w-full h-full object-cover hover:scale-110 transition duration-500" />
+              <span class="absolute top-3 ltr:right-3 rtl:left-3 px-3 py-1 rounded-full bg-espresso/85 border border-caramel/30 text-gold text-xs font-extrabold">
+                ${item.price} EGP
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-base font-extrabold text-cream">${item[currentLang].name}</h3>
+              <p class="text-xs text-latte mt-1.5 leading-relaxed">${item[currentLang].desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="addToCart(${item.id})" class="w-full py-2.5 rounded-xl bg-roast border border-caramel/30 text-caramel font-bold text-xs hover:bg-caramel hover:text-espresso transition">
+              ${i18n[currentLang].addBtn}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold gold-gradient text-espresso transition';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-roast text-latte border border-caramel/20 hover:border-caramel transition';
+        }
+      });
+      renderMenu();
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      updateCartUI();
+      const prod = products.find(p => p.id === id);
+      showToast(currentLang === 'ar' ? `تمت إضافة "${prod.ar.name}" للسلة` : `Added "${prod.en.name}" to cart`);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-latte py-12">${i18n[currentLang].emptyCart}</p>`;
+      } else {
+        container.innerHTML = cart.map(c => {
+          const p = products.find(prod => prod.id === c.id);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-espresso border border-caramel/15">
+              <div class="flex items-center gap-3">
+                <img src="${p.img}" class="w-12 h-12 rounded-xl object-cover" />
+                <div>
+                  <h4 class="text-xs font-bold text-cream">${p[currentLang].name}</h4>
+                  <span class="text-xs text-gold font-bold">${p.price * c.qty} EGP</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="changeQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-roast text-cream font-bold text-xs">-</button>
+                <span class="text-xs font-extrabold w-4 text-center">${c.qty}</span>
+                <button onclick="changeQty(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-caramel text-espresso font-bold text-xs">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const sub = cart.reduce((sum, c) => {
+        const p = products.find(prod => prod.id === c.id);
+        return sum + p.price * c.qty;
+      }, 0);
+      const vat = Math.round(sub * 0.14);
+      document.getElementById('cartSubtotal').textContent = `${sub} EGP`;
+      document.getElementById('cartVat').textContent = `${vat} EGP`;
+      document.getElementById('cartTotal').textContent = `${sub + vat} EGP`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.toggle('hidden', !open);
+    }
+
+    function setOrderMode(mode, btn) {
+      document.querySelectorAll('.order-mode').forEach(b => {
+        b.className = 'order-mode py-2 rounded-xl text-xs font-bold border border-caramel/20 bg-roast text-latte';
+      });
+      btn.className = 'order-mode py-2 rounded-xl text-xs font-bold border border-caramel bg-caramel/20 text-cream';
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) return;
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+      showToast(currentLang === 'ar' ? '🎉 تم استلام طلبك بنجاح! جاري التحضير' : '🎉 Order received! Our barista is preparing it.');
+    }
+
+    function selectPref(type, val, btn) {
+      finderPrefs[type] = val;
+      const selector = type === 'temp' ? '.pref-temp' : '.pref-taste';
+      document.querySelectorAll(selector).forEach(b => {
+        b.className = `${type === 'temp' ? 'pref-temp' : 'pref-taste'} py-3 px-4 rounded-xl border border-caramel/20 bg-roast text-latte font-bold text-sm transition`;
+      });
+      btn.className = `${type === 'temp' ? 'pref-temp' : 'pref-taste'} active-pref py-3 px-4 rounded-xl border border-caramel bg-caramel/20 text-cream font-bold text-sm transition`;
+      updateRecommendation();
+    }
+
+    function updateRecommendation() {
+      let recId = 1;
+      if (finderPrefs.temp === 'hot' && finderPrefs.taste === 'sweet') recId = 1;
+      if (finderPrefs.temp === 'hot' && finderPrefs.taste === 'strong') recId = 5;
+      if (finderPrefs.temp === 'iced' && finderPrefs.taste === 'sweet') recId = 3;
+      if (finderPrefs.temp === 'iced' && finderPrefs.taste === 'strong') recId = 4;
+
+      const prod = products.find(p => p.id === recId);
+      document.getElementById('recTitle').textContent = prod[currentLang].name;
+      document.getElementById('recDesc').textContent = prod[currentLang].desc;
+      document.getElementById('recAddBtn').setAttribute('onclick', `addToCart(${recId})`);
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast(currentLang === 'ar' ? '✅ تم تأكيد حجز طاولتك في كافيه مزاج!' : '✅ Your table reservation is confirmed!');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+
+      renderMenu();
+      updateCartUI();
+      updateRecommendation();
+    }
+
+    function openLinkedInModal() {
+      const m = document.getElementById('linkedinModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLinkedInModal() {
+      const m = document.getElementById('linkedinModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyLinkedInPost() {
+      const txt = document.getElementById('linkedinPostText');
+      txt.select();
+      navigator.clipboard.writeText(txt.value);
+      showToast('📋 تم نسخ بوست LinkedIn بنجاح!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    // Initialize
+    renderMenu();
+    updateCartUI();
+    updateRecommendation();
+  </script>
+</body>
+</html>
